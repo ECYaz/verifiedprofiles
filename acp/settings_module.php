@@ -76,10 +76,10 @@ class settings_module {
 			// Don't continue if nothing was uploaded.
 			if ( '4' !== $file_upload[ 'error' ] ) {
 
-				// Fetch admin defined max attachment size setting.
-				$max_size = $config[ 'max_filesize' ];
+				// Fetch admin defined max attachment size setting. A value of 0 means "unlimited".
+				$max_size = (int) $config[ 'max_filesize' ];
 
-				if ( '0' !== $file_upload[ 'error' ] || 1 > $file_upload[ 'size' ] || $max_size < $file_upload[ 'size' ] ) {
+				if ( '0' !== $file_upload[ 'error' ] || 1 > $file_upload[ 'size' ] || ( 0 < $max_size && $max_size < $file_upload[ 'size' ] ) ) {
 
 					$log->add( 'admin', $user->data[ 'user_id' ], $user->data[ 'user_ip' ], 'ACP_VERIFIED_PROFILES_LOG_ERROR_SIZE', time(), [] );
 
